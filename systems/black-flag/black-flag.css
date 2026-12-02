@@ -117,8 +117,8 @@
   font-size: var(--text-body);
   line-height: var(--leading);
 }
-.bf a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.bf a:hover { color: var(--driftwood); }
+.bf :where(a:not(.bf-btn)) { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.bf :where(a:not(.bf-btn)):hover { color: var(--driftwood); }
 .bf :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 .bf-display { font-family: var(--font-display); font-weight: 500; font-size: var(--text-display); line-height: 1; letter-spacing: .01em; margin: 0; text-transform: uppercase; }
@@ -235,9 +235,9 @@
 
 /* Black Flag always prints in Day. */
 @media print {
-  :root, :root:not([data-theme="day"]), :root[data-theme="night"] {
+  :root, :root:not([data-theme="night"]), :root[data-theme="night"] {
     --hull: #FFFFFF; --deck: #FFFFFF; --rigging: #FFFFFF; --line: #DDD4C3; --line-strong: #8A8174;
-    --ink: #1A1714; --driftwood: #6B6359; --blood-text: #B52A24; --seaglass: #2F6E52; --brass: #82600F;
+    --ink: #1A1714; --driftwood: #6B6359; --on-blood: #FFFDF8; --blood-text: #B52A24; --seaglass: #2F6E52; --brass: #82600F;
     --flag-down: #B52A24; --chart-calm: #DDD4C3;
     color-scheme: light;
   }

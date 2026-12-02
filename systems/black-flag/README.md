@@ -1,6 +1,6 @@
 # Black Flag style guide
 
-> No quarter for bad UI.
+> No quarter for bad user interfaces.
 
 Live at [billyhunt.com/design-systems/black-flag](https://www.billyhunt.com/design-systems/black-flag/).
 
@@ -22,7 +22,7 @@ borrows the shapes of maritime signal flags for status.
 | `README.md` | The rules and why they exist. Read this before you design anything new. |
 | `black-flag.css` | Drop-in stylesheet: tokens for Night and Day, `.bf-*` components, print. Inert until an element opts in. The source of truth for every value. |
 | `tokens.json` | The same tokens in the Design Tokens Community Group (DTCG) format, for design tools. `$value` is Night; Day is under `$extensions["com.blackflag.mode"].day`. |
-| `assets/flags/` | The three status flags as standalone SVGs in Night colours. For decks and documents; in code, use the `<symbol>` sprite in `index.html` so fills follow the tokens. |
+| `assets/flags/` | The three status flags as standalone Scalable Vector Graphics (SVG) files in Night colours. For decks and documents; in code, use the `<symbol>` sprite in `index.html` so fills follow the tokens. |
 | `screenshots/` | The top of `index.html` in Night and Day, as Portable Network Graphics (PNG) files. |
 
 When a value changes, change `black-flag.css` and `tokens.json` together.
@@ -53,7 +53,7 @@ When a value changes, change `black-flag.css` and `tokens.json` together.
 <body class="bf">
 ```
 
-- **Mode.** Night by default. Day when the OS is in light mode, unless the
+- **Mode.** Night by default. Day when the operating system (OS) is in light mode, unless the
   root element has `data-theme="night"`. Force Day with `data-theme="day"`.
 - **Components** opt in by class: `.bf-btn`, `.bf-input`, `.bf-card`,
   `.bf-tag`, `.bf-banner`, `.bf-toast`, `.bf-bars`, `.bf-table`, `.bf-pre`.
@@ -86,11 +86,14 @@ values.
 | `--flag-edge` | Degraded flag's edge | `--line-strong` | `--line-strong` |
 | `--chart-calm` | Normal chart values | `#454545` | `#DDD4C3` |
 
-Every text pair passes WCAG AA (4.5:1) in both modes. The full table is in
-`index.html`. Three known limits, by design:
+Every text pair passes Web Content Accessibility Guidelines (WCAG) AA (4.5:1)
+in both modes. The full table is in `index.html`. Four known limits, by design:
 
 - By Night, `--blood-text` is 4.0:1 on `--rigging`. Keep red text on `--hull`
   or `--deck`.
+- By Night, the down flag (`--flag-down`) is 2.7:1 on `--rigging`, the banner
+  surface, below the 3:1 for graphics. A flag is never alone: its label carries
+  the state.
 - By Day, `--flag-degraded` bars are 2.2:1 on `--deck`. A bar never carries
   state alone: its row always has a flag and a label.
 - `--chart-calm` is quiet on purpose (1.4 to 1.8:1). It means "nothing to see."
@@ -102,8 +105,8 @@ danger.
 
 - **Oswald** 500 for display (56), heading (32) and title (20). Display and
   heading are always capitals. **IBM Plex Sans** 400/500 for body (15 on 1.6)
-  and UI. **IBM Plex Mono** for labels, buttons and tags (12px capitals at
-  +0.08em) and for toasts, IDs and data (13).
+  and interface text. **IBM Plex Mono** for labels, buttons and tags (12px capitals at
+  +0.08em) and for toasts, identifiers and data (13).
 - **Space:** 4, 8, 16, 24, 48. Nothing in between.
 - **Shape:** square everywhere. `--radius-sm` (2px) is for checkboxes;
   `--radius-full` is for avatars. Rules are 1px. The state edge on banners and

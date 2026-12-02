@@ -10,7 +10,7 @@ Live specimens: <https://www.billyhunt.com/design-systems/>
 |---|---|---|---|
 | [Lisa](systems/lisa/) | A neon, 90s-school-supplies system with two modes: Day (white paper, ink outlines, hard shadows) and Dusk (midnight sky, lavender outlines, glow). "Ink does the talking. The rainbow does the shouting." | [Lisa](https://www.billyhunt.com/design-systems/lisa/) | MIT |
 | [Alethia](systems/alethia/) | The visual language of Alethia, a markdown editor for macOS: paper ground, hard black rules, one hot orange. | [Alethia](https://www.billyhunt.com/design-systems/alethia/) | MIT |
-| [Black Flag](systems/black-flag/) | A dark, pirate-flavored system with two modes: Night (black hull, bone ink, one blood red) and Day (warm paper, near-black ink). Status by three signal-style flags. "No quarter for bad UI." | [Black Flag](https://www.billyhunt.com/design-systems/black-flag/) | MIT |
+| [Black Flag](systems/black-flag/) | A dark, pirate-flavored system with two modes: Night (black hull, bone ink, one blood red) and Day (warm paper, near-black ink). Status by three signal-style flags. "No quarter for bad user interfaces." | [Black Flag](https://www.billyhunt.com/design-systems/black-flag/) | MIT |
 
 ## Screenshots
 

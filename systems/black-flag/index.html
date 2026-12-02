@@ -130,8 +130,8 @@
   font-size: var(--text-body);
   line-height: var(--leading);
 }
-.bf a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.bf a:hover { color: var(--driftwood); }
+.bf :where(a:not(.bf-btn)) { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.bf :where(a:not(.bf-btn)):hover { color: var(--driftwood); }
 .bf :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 .bf-display { font-family: var(--font-display); font-weight: 500; font-size: var(--text-display); line-height: 1; letter-spacing: .01em; margin: 0; text-transform: uppercase; }
@@ -248,9 +248,9 @@
 
 /* Black Flag always prints in Day. */
 @media print {
-  :root, :root:not([data-theme="day"]), :root[data-theme="night"] {
+  :root, :root:not([data-theme="night"]), :root[data-theme="night"] {
     --hull: #FFFFFF; --deck: #FFFFFF; --rigging: #FFFFFF; --line: #DDD4C3; --line-strong: #8A8174;
-    --ink: #1A1714; --driftwood: #6B6359; --blood-text: #B52A24; --seaglass: #2F6E52; --brass: #82600F;
+    --ink: #1A1714; --driftwood: #6B6359; --on-blood: #FFFDF8; --blood-text: #B52A24; --seaglass: #2F6E52; --brass: #82600F;
     --flag-down: #B52A24; --chart-calm: #DDD4C3;
     color-scheme: light;
   }
@@ -348,7 +348,7 @@
       <h1 class="bf-display">Black<br>Flag</h1>
       <span class="bf-tag" style="margin-bottom: var(--space-4)">v0.1</span>
     </div>
-    <p class="lede">No quarter for bad UI. Black, bone and one red. The theme lives in the colour, the type and three flags. It never gets in the way.</p>
+    <p class="lede">No quarter for bad user interfaces. Black, bone and one red. The theme lives in the colour, the type and three flags. It never gets in the way.</p>
     <p class="intro">Black Flag is a dark, pirate-flavored design system with two modes, Night and Day. Every value on this page comes from one set of tokens, the same ones in <a href="black-flag.css">black-flag.css</a>. Flip the mode switch and only the tokens change. The <a href="README.md">rulebook</a> explains why; <a href="tokens.json">tokens.json</a> has the same values for design tools.</p>
     <nav class="row sections bf-label" aria-label="Sections">
       <a href="#principles">Principles</a><a href="#colour">Colour</a><a href="#type">Type</a><a href="#space">Space</a><a href="#shape">Shape</a><a href="#flags">Flags</a><a href="#components">Components</a><a href="#example">Example</a><a href="#voice">Voice</a><a href="#use">Use it</a><a href="#mark">Mark</a>
@@ -396,7 +396,7 @@
     <div class="bf-card"><span class="bf-label">Do · ink on ink</span><p style="margin: var(--space-2) 0 0">The primary button is <code class="bf-code">--ink</code> with <code class="bf-code">--hull</code> text. <span class="bf-btn bf-btn--primary" style="pointer-events: none; margin-left: var(--space-2)">Save</span></p></div>
     <div class="bf-card dont"><span class="bf-label bf-muted">Don't · red for everything</span><p class="note" style="margin-top: var(--space-2)">A red Save button makes Save and Delete look alike. Red means danger, and only danger.</p></div>
   </div>
-  <span class="bf-label sub">Contrast · WCAG 2 · AA is 4.5:1 for text, 3:1 for controls and graphics</span>
+  <span class="bf-label sub">Contrast · Web Content Accessibility Guidelines (WCAG) 2 · AA is 4.5:1 for text, 3:1 for controls and graphics</span>
   <div class="table-box">
     <table class="bf-table">
       <thead><tr><th scope="col">Pair</th><th scope="col">Where</th><th scope="col">Night</th><th scope="col">Day</th></tr></thead>
@@ -414,11 +414,12 @@
         <tr><td class="mono">--blood-text / --rigging</td><td>Red text on raised</td><td>4.0 below</td><td>6.2 AA</td></tr>
         <tr><td class="mono">--line-strong / --hull</td><td>Control borders (3:1)</td><td>3.5 pass</td><td>3.3 pass</td></tr>
         <tr><td class="mono">--flag-down / --hull</td><td>Down flag (3:1)</td><td>3.5 pass</td><td>5.4 pass</td></tr>
+        <tr><td class="mono">--flag-down / --rigging</td><td>Down flag in banners (3:1)</td><td>2.7 below</td><td>6.2 pass</td></tr>
         <tr><td class="mono">--seaglass / --hull</td><td>Healthy pennant (3:1)</td><td>7.2 pass</td><td>5.1 pass</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="note">By Night, red text on <code class="bf-code">--rigging</code> is 4.0:1, so red text stays on <code class="bf-code">--hull</code> or <code class="bf-code">--deck</code>. By Day, yellow bars are 2.2:1 on <code class="bf-code">--deck</code>; a bar never carries state alone.</p>
+  <p class="note">By Night, red text on <code class="bf-code">--rigging</code> is 4.0:1, so red text stays on <code class="bf-code">--hull</code> or <code class="bf-code">--deck</code>. By Night, the down flag on <code class="bf-code">--rigging</code> (banners) is 2.7:1; its label carries the state. By Day, yellow bars are 2.2:1 on <code class="bf-code">--deck</code>; a bar never carries state alone.</p>
 </section>
 
 <section id="type">
@@ -426,7 +427,7 @@
   <div class="grid g-300">
     <div class="bf-card principle"><span class="bf-label bf-muted">Display</span><span style="font-family: var(--font-display); font-size: 40px; line-height: 1.1; text-transform: uppercase">Oswald 500</span><p>Display, heading and title. Condensed, loud, poster-like.</p></div>
     <div class="bf-card principle"><span class="bf-label bf-muted">Body</span><span style="font-size: 28px; line-height: 1.2">IBM Plex Sans</span><p>Running text and form values, 400 and 500. Easy to read at length.</p></div>
-    <div class="bf-card principle"><span class="bf-label bf-muted">Mono</span><span style="font-family: var(--font-mono); font-size: 24px; line-height: 1.2">IBM Plex Mono</span><p>Labels, buttons, tags, toasts, IDs and data.</p></div>
+    <div class="bf-card principle"><span class="bf-label bf-muted">Mono</span><span style="font-family: var(--font-mono); font-size: 24px; line-height: 1.2">IBM Plex Mono</span><p>Labels, buttons, tags, toasts, identifiers and data.</p></div>
   </div>
   <div>
     <div class="scale-row"><span class="bf-label">Display · 56 / 56</span><span class="bf-display">No quarter</span></div>
