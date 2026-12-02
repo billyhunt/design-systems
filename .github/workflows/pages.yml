@@ -1,7 +1,7 @@
 name: Pages
 
 # Publishes the specimens to GitHub Pages: a landing page at the site root and
-# each system under its own folder (/lisa/, /alethia/). Files are served as they
+# each system under its own folder (/lisa/, /alethia/, /black-flag/). Files are served as they
 # are, so the relative paths in every index.html work on the site and in a local
 # checkout.
 
@@ -31,9 +31,10 @@ jobs:
 
       - name: Assemble site
         run: |
-          mkdir -p _site/lisa _site/alethia
+          mkdir -p _site/lisa _site/alethia _site/black-flag
           cp site/index.html _site/
           cp -R systems/lisa/. _site/lisa/
+          cp -R systems/black-flag/. _site/black-flag/
           cp -R systems/alethia/index.html systems/alethia/alethia.css systems/alethia/tokens.json \
             systems/alethia/fonts systems/alethia/assets systems/alethia/screenshots _site/alethia/
           # Serve files as they are: no Jekyll processing.
