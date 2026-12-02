@@ -4,6 +4,8 @@
 
 Live at [billyhunt.com/design-systems/black-flag](https://www.billyhunt.com/design-systems/black-flag/).
 
+<img src="screenshots/specimen-night.png" alt="Black Flag specimen in Night: tall Oswald wordmark in bone on black, square mono section links" width="49%"> <img src="screenshots/specimen-day.png" alt="Black Flag specimen in Day: the same page in near-black ink on warm paper" width="49%">
+
 Black Flag is a dark, pirate-flavored design system with two modes: **Night**
 (black hull, bone ink, one blood red) and **Day** (warm paper, near-black ink,
 the same red). It looks like a punk zine, not a theme park. The theme lives in
@@ -21,6 +23,7 @@ borrows the shapes of maritime signal flags for status.
 | `black-flag.css` | Drop-in stylesheet: tokens for Night and Day, `.bf-*` components, print. Inert until an element opts in. The source of truth for every value. |
 | `tokens.json` | The same tokens in the Design Tokens Community Group (DTCG) format, for design tools. `$value` is Night; Day is under `$extensions["com.blackflag.mode"].day`. |
 | `assets/flags/` | The three status flags as standalone SVGs in Night colours. For decks and documents; in code, use the `<symbol>` sprite in `index.html` so fills follow the tokens. |
+| `screenshots/` | The top of `index.html` in Night and Day, as Portable Network Graphics (PNG) files. |
 
 When a value changes, change `black-flag.css` and `tokens.json` together.
 

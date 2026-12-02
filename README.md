@@ -12,6 +12,23 @@ Live specimens: <https://www.billyhunt.com/design-systems/>
 | [Alethia](systems/alethia/) | The visual language of Alethia, a markdown editor for macOS: paper ground, hard black rules, one hot orange. | [Alethia](https://www.billyhunt.com/design-systems/alethia/) | MIT |
 | [Black Flag](systems/black-flag/) | A dark, pirate-flavored system with two modes: Night (black hull, bone ink, one blood red) and Day (warm paper, near-black ink). Status by three signal-style flags. "No quarter for bad UI." | [Black Flag](https://www.billyhunt.com/design-systems/black-flag/) | MIT |
 
+## Screenshots
+
+The top of each specimen page, in both modes. Each system keeps its own in
+`systems/<name>/screenshots/`.
+
+**Lisa**: Day and Dusk
+
+<img src="systems/lisa/screenshots/specimen-day.png" alt="Lisa specimen in Day: Bungee wordmark in ink on white paper, a yellow v0.1 burst and pill-shaped section links" width="49%"> <img src="systems/lisa/screenshots/specimen-dusk.png" alt="Lisa specimen in Dusk: the same page on a midnight sky with lavender outlines and a magenta glow" width="49%">
+
+**Alethia**: light and dark
+
+<img src="systems/alethia/screenshots/specimen-light.png" alt="Alethia specimen in light: heavy black wordmark on paper, orange link fills and the orange app icon" width="49%"> <img src="systems/alethia/screenshots/specimen-dark.png" alt="Alethia specimen in dark: the same page in paper text on an ink ground" width="49%">
+
+**Black Flag**: Night and Day
+
+<img src="systems/black-flag/screenshots/specimen-night.png" alt="Black Flag specimen in Night: tall Oswald wordmark in bone on black, square mono section links" width="49%"> <img src="systems/black-flag/screenshots/specimen-day.png" alt="Black Flag specimen in Day: the same page in near-black ink on warm paper" width="49%">
+
 ## What each system contains
 
 Every system ships the same pieces, so tools can treat them alike:
@@ -23,6 +40,7 @@ Every system ships the same pieces, so tools can treat them alike:
 | `tokens.json` | The same tokens in the Design Tokens Community Group (DTCG) format, for design tools. |
 | `index.html` | The live specimen: every token and component, rendered. |
 | `assets/` | Scalable Vector Graphics (SVG) shapes and logos. |
+| `screenshots/` | Portable Network Graphics (PNG) screenshots of the specimen page in each mode. |
 | `LICENSE` | That system's license. |
 
 ## Using a system

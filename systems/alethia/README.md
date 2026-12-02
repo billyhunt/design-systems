@@ -13,6 +13,8 @@ Published at <https://www.billyhunt.com/design-systems/alethia/>. This is a copy
 the guide as it stood at app commit `a3e01ca` (pull request 58), plus the
 corner rules from app pull request 59.
 
+<img src="screenshots/specimen-light.png" alt="Alethia specimen in light: heavy black wordmark on paper, orange link fills and the orange app icon" width="49%"> <img src="screenshots/specimen-dark.png" alt="Alethia specimen in dark: the same page in paper text on an ink ground" width="49%">
+
 | File | Role |
 |---|---|
 | `index.html` | Start here. Orients a visitor, links to everything below, and shows every token and component live, in light and dark, drawn by `alethia.css`. Its contrast table is computed in the browser from `alethia.css`, so it cannot drift. |
@@ -21,10 +23,10 @@ corner rules from app pull request 59.
 | `tokens.json` | The same tokens in the Design Tokens Community Group (DTCG) Format Module 2025.10, for Figma plugins, Style Dictionary, Terrazzo and similar tools. |
 | `fonts/` | The five WOFF2 files the system uses (Latin subset), with their SIL Open Font License (OFL) texts. |
 | `assets/` | `icon.svg`, the app icon. |
-| `screenshots/` | Three screenshots of the app (light, dark, history), used by `index.html`. |
+| `screenshots/` | Three screenshots of the app (light, dark, history), used by `index.html`, and two of the specimen itself (`specimen-light.png`, `specimen-dark.png`), used by the READMEs. |
 
 The app icon is `assets/icon.svg`, a copy of the app's `build/icon.svg`, and
-the screenshots are in `screenshots/`. `index.html` reads both from there.
+the app screenshots are in `screenshots/`. `index.html` reads both from there.
 
 To view the specimen locally, serve the repository root (browsers block web
 fonts on `file://`) and open `/`:
