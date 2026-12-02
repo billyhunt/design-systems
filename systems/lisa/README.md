@@ -4,6 +4,8 @@
 
 Live at [billyhunt.com/design-systems/lisa](https://www.billyhunt.com/design-systems/lisa/).
 
+<img src="screenshots/specimen-day.png" alt="Lisa specimen in Day: Bungee wordmark in ink on white paper, a yellow v0.1 burst and pill-shaped section links" width="49%"> <img src="screenshots/specimen-dusk.png" alt="Lisa specimen in Dusk: the same page on a midnight sky with lavender outlines and a magenta glow" width="49%">
+
 Lisa is a neon, 90s-school-supplies design system with two modes: **Day**
 (white paper, ink outlines, hard shadows) and **Dusk** (midnight sky, lavender
 outlines, glow). It started from five explorations: Trapper Keeper, Sticker
@@ -18,6 +20,7 @@ for Day and Airbrush Dusk's colour for Dusk.
 | `tokens.json` | The same tokens in the Design Tokens Community Group (DTCG) format, for design tools. `$value` is Day; Dusk is under `$extensions["com.lisa.mode"].dusk`. |
 | `assets/shapes/` | Every shape as a standalone SVG in Day colours, with the 3px ink edge and hard shadow baked in. For decks and documents; in code, use the `<symbol>` sprite in `index.html` so fills follow the tokens. |
 | `assets/logos/` | `lisa-icon.svg` (app icon, 64px and up) and `lisa-favicon.svg` (32px and below). |
+| `screenshots/` | The top of `index.html` in Day and Dusk, as Portable Network Graphics (PNG) files. |
 
 When a value changes, change `lisa.css` and `tokens.json` together.
 
